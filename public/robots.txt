@@ -18,4 +18,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://klentec.com/sitemap.xml
+Sitemap: https://www.klentec.com/sitemap.xml

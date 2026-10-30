@@ -134,7 +134,7 @@ export interface ServicePrice {
  * Comprehensive regional pricing for ALL services
  * Prices are in the region's native currency
  */
-export const serviceRegionalPricing: Record<Region, Record<string, any>> = {
+export const serviceRegionalPricing: Record<Region, Record<string, number | ServicePrice>> = {
   IN: {
     // Branding & Design
     "logo-basic": 6249,
@@ -307,7 +307,7 @@ export const serviceRegionalPricing: Record<Region, Record<string, any>> = {
     "digital-transformation": 1875000,
 
     // Tiers
-    "24-hour-web-dev": { starter: 7811, professional: 15624, enterprise: 31249 },
+    "24-hour-web-dev": { starter: 14999, professional: 29999, enterprise: 59999 },
   },
 
   US: {
@@ -468,7 +468,7 @@ export const serviceRegionalPricing: Record<Region, Record<string, any>> = {
     "saas-package": 116699,
     "digital-transformation": 249999,
 
-    "24-hour-web-dev": { starter: 799, professional: 1599, enterprise: 3199 },
+    "24-hour-web-dev": { starter: 1499, professional: 2999, enterprise: 5999 },
   },
 
   AE: {
@@ -629,7 +629,7 @@ export const serviceRegionalPricing: Record<Region, Record<string, any>> = {
     "saas-package": 350000,
     "digital-transformation": 750000,
 
-    "24-hour-web-dev": { starter: 2500, professional: 5000, enterprise: 10000 },
+    "24-hour-web-dev": { starter: 4999, professional: 9999, enterprise: 19999 },
   },
 
   SA: {
@@ -790,7 +790,7 @@ export const serviceRegionalPricing: Record<Region, Record<string, any>> = {
     "saas-package": 350000,
     "digital-transformation": 750000,
 
-    "24-hour-web-dev": { starter: 2500, professional: 5000, enterprise: 10000 },
+    "24-hour-web-dev": { starter: 4999, professional: 9999, enterprise: 19999 },
   },
 };
 
@@ -826,7 +826,7 @@ export const getServicePrice = (
 
     // If service data is an object with tier, return tier price
     if (typeof serviceData === 'object' && serviceData !== null) {
-      const price = (serviceData as any)[tier];
+      const price = serviceData[tier];
       if (typeof price === 'number') return price;
     }
 

@@ -59,7 +59,7 @@ export const ReviewsDisplay = () => {
                 <Star
                   key={i}
                   size={20}
-                  className={i < Math.round(stats.avgRating as unknown as number) ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30"}
+                  className={i < Math.round(stats.avgRating) ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30"}
                 />
               ))}
             </div>
@@ -93,7 +93,6 @@ export const ReviewsDisplay = () => {
         {/* Author */}
         <div>
           <p className="font-semibold text-foreground">{currentReview.name}</p>
-          <p className="text-muted-foreground text-sm">{currentReview.email}</p>
         </div>
 
         {/* Date */}

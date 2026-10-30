@@ -91,7 +91,7 @@ const ServicePricingSection = ({
                     <PriceDisplay
                       originalPrice={tier.originalPrice}
                       newPrice={tier.price}
-                      label="Limited Time Offer"
+                      label="Launch Pricing"
                       showBadge={true}
                       size="md"
                     />

@@ -50,8 +50,8 @@ const AdminResetPassword = () => {
       await updatePassword(password);
       setSuccess(true);
       setTimeout(() => navigate("/admin"), 1500);
-    } catch (err: any) {
-      setError(err.message || "Failed to update password.");
+    } catch (err) {
+      setError((err instanceof Error ? err.message : "") || "Failed to update password.");
     } finally {
       setLoading(false);
     }

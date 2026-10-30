@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowRight } from "lucide-react";
@@ -23,8 +24,22 @@ const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [searchParams] = useSearchParams();
+
   // Handle CTA pre-fill on mount
   useEffect(() => {
+    // Links can pre-fill the form, e.g. /contact?service=business-commerce&message=...
+    const service = searchParams.get("service");
+    const message = searchParams.get("message");
+    if (service || message) {
+      setFormData((prev) => ({
+        ...prev,
+        service: service || prev.service,
+        message: message || prev.message,
+      }));
+      return;
+    }
+
     const ctaData = getCTAData();
     if (ctaData) {
       const preFill = getFormPreFill(ctaData.type);
@@ -175,7 +190,7 @@ const ContactPage = () => {
                         pattern="[0-9+\-\s()]{7,20}"
                         title="Enter a valid phone number"
                         className={inputClasses}
-                        placeholder="+91 9557 630336"
+                        placeholder="+91 95576 30336"
                       />
                     </div>
                   </div>
@@ -194,6 +209,7 @@ const ContactPage = () => {
                       <option value="automation">Automation & Integration</option>
                       <option value="strategy">Strategy & Consulting</option>
                       <option value="managed-services">Managed Services</option>
+                      <option value="business-commerce">Business & Commerce (Registration, GST, E-commerce)</option>
                     </select>
                   </div>
 
@@ -228,7 +244,7 @@ const ContactPage = () => {
                     <a href="mailto:hello@klentec.com" className="hover:text-primary transition-colors">hello@klentec.com</a>
                   </div>
                   <div>
-                    <a href="tel:+919557630336" className="hover:text-primary transition-colors">+91 9557 630336</a>
+                    <a href="tel:+919557630336" className="hover:text-primary transition-colors">+91 95576 30336</a>
                   </div>
                   <div>
                     <a href="https://wa.me/919557630336" className="hover:text-primary transition-colors">WhatsApp</a>

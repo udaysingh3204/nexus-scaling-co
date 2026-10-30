@@ -48,6 +48,7 @@ const AutomationPage = lazy(() => import("./pages/services/AutomationPage"));
 const StrategyPage = lazy(() => import("./pages/services/StrategyPage"));
 const ManagedServicesPage = lazy(() => import("./pages/services/ManagedServicesPage"));
 const FastTrackWebDevPage = lazy(() => import("./pages/services/FastTrackWebDevPage"));
+const BusinessCommercePage = lazy(() => import("./pages/services/BusinessCommercePage"));
 
 // Loading fallback
 const PageLoader = () => (
@@ -93,6 +94,7 @@ const App = () => (
             <Route path="/services/strategy" element={<Suspense fallback={<PageLoader />}><StrategyPage /></Suspense>} />
             <Route path="/services/managed-services" element={<Suspense fallback={<PageLoader />}><ManagedServicesPage /></Suspense>} />
             <Route path="/services/24-hour-web-dev" element={<Suspense fallback={<PageLoader />}><FastTrackWebDevPage /></Suspense>} />
+            <Route path="/services/business-commerce" element={<Suspense fallback={<PageLoader />}><BusinessCommercePage /></Suspense>} />
           </Route>
 
           {/* ── Admin Authentication ── */}

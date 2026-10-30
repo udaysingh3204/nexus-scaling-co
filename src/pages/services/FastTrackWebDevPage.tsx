@@ -6,8 +6,16 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { SEO } from "@/components/SEO";
+import { useRegionalPrice } from "@/hooks/useRegionalPrice";
 
 const FastTrackWebDevPage = () => {
+  const { formatPrice, getRawPrice } = useRegionalPrice();
+  // Selling price comes from the shared regional price list; the crossed-out price sits 25% above it
+  const tierPrice = (tier: "starter" | "professional" | "enterprise") => {
+    const price = getRawPrice("24-hour-web-dev", tier);
+    return { price: formatPrice(price), originalPrice: formatPrice(Math.round(price * 1.25)) };
+  };
+
   const features = [
     {
       title: "Strategic Design System",
@@ -77,8 +85,7 @@ const FastTrackWebDevPage = () => {
   const tiers = [
     {
       name: "Starter Speed",
-      price: "₹7,811",
-      originalPrice: "₹9,764",
+      ...tierPrice("starter"),
       showDiscount: true,
       period: "one-time",
       description: "Landing page + lead capture",
@@ -95,8 +102,7 @@ const FastTrackWebDevPage = () => {
     },
     {
       name: "Enterprise Speed",
-      price: "₹15,624",
-      originalPrice: "₹19,530",
+      ...tierPrice("professional"),
       showDiscount: true,
       period: "one-time",
       description: "Full 5-page business website",
@@ -115,8 +121,7 @@ const FastTrackWebDevPage = () => {
     },
     {
       name: "Growth Accelerator",
-      price: "₹31,249",
-      originalPrice: "₹39,061",
+      ...tierPrice("enterprise"),
       showDiscount: true,
       period: "one-time",
       description: "Complete digital ecosystem",

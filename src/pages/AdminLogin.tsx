@@ -26,8 +26,8 @@ const AdminLogin = () => {
     try {
       await resetPassword(email);
       setResetSent(true);
-    } catch (err: any) {
-      setError(err.message || "Failed to send reset email.");
+    } catch (err) {
+      setError((err instanceof Error ? err.message : "") || "Failed to send reset email.");
     } finally {
       setResetLoading(false);
     }
@@ -46,8 +46,8 @@ const AdminLogin = () => {
       setLoading(true);
       await adminSignIn(email, password);
       navigate("/admin");
-    } catch (err: any) {
-      setError(err.message || "Login failed. Please try again.");
+    } catch (err) {
+      setError((err instanceof Error ? err.message : "") || "Login failed. Please try again.");
       console.error(err);
     } finally {
       setLoading(false);

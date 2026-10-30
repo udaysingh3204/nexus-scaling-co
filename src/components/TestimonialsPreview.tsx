@@ -9,7 +9,6 @@ import { CTAButton } from "@/components/CTAButton";
 interface Review {
   id?: string;
   name: string;
-  email: string;
   rating: number;
   review_text: string;
   created_at?: string;
@@ -143,7 +142,6 @@ export const TestimonialsPreview = () => {
                 {/* Author Info */}
                 <div className="pt-4 border-t border-slate-700/50">
                   <p className="font-semibold text-white text-sm">{review.name}</p>
-                  <p className="text-slate-500 text-xs">{review.email}</p>
                 </div>
               </div>
             </motion.div>
@@ -159,7 +157,7 @@ export const TestimonialsPreview = () => {
           className="text-center"
         >
           <p className="text-slate-400 mb-6">
-            Ready to join hundreds of satisfied clients?
+            Ready to be our next success story?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/testimonials">

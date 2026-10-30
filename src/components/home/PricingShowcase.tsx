@@ -4,18 +4,15 @@ import { PriceDisplay } from "@/components/PriceDisplay";
 import { CTAButton } from "@/components/CTAButton";
 import { Link } from "react-router-dom";
 import { useRegionalPrice } from "@/hooks/useRegionalPrice";
-import { serviceRegionalPricing } from "@/config/regionalConfig";
 import { CurrencySelector } from "@/components/CurrencySelector";
 
 const PricingShowcase = () => {
-  const { formatPrice, getRawPrice, selectedRegion } = useRegionalPrice();
+  const { formatPrice, getRawPrice } = useRegionalPrice();
 
-  // Get regional pricing data
-  const regionalPrices = serviceRegionalPricing[selectedRegion];
-
-  // Use actual service keys from the config
-  const starterPrice = regionalPrices["landing-page"] || 18750;
-  const enterprisePrice = regionalPrices["business-website"] || 43750;
+  // Same three plans as the 24-Hour Web Dev page, priced from one shared list
+  const starterPrice = getRawPrice("24-hour-web-dev", "starter");
+  const enterprisePrice = getRawPrice("24-hour-web-dev", "professional");
+  const growthPrice = getRawPrice("24-hour-web-dev", "enterprise");
 
   const pricingTiers = [
     {
@@ -54,8 +51,8 @@ const PricingShowcase = () => {
     {
       title: "Growth Accelerator Package",
       description: "Full digital ecosystem for scaling",
-      originalPrice: formatPrice(Math.round((regionalPrices["ecom-ads"] || 43750) * 1.25)),
-      newPrice: formatPrice(regionalPrices["ecom-ads"] || 43750),
+      originalPrice: formatPrice(Math.round(growthPrice * 1.25)),
+      newPrice: formatPrice(growthPrice),
       includes: [
         "8+ branded pages",
         "E-commerce ready",
@@ -100,13 +97,13 @@ const PricingShowcase = () => {
         >
           <span className="badge-dreamy mb-5 inline-flex items-center gap-2">
             <Zap className="w-3.5 h-3.5" />
-            Limited Time Pricing
+            Launch Pricing
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight text-foreground">
             Transparent, Flexible Pricing
           </h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            All prices now include premium features at discounted rates. Choose what fits your business needs.
+            Fixed-scope plans at launch pricing. Choose what fits your business, or ask for a custom quote.
           </p>
 
           {/* Currency selector — scoped to pricing, not the global nav */}
@@ -169,7 +166,7 @@ const PricingShowcase = () => {
                       <PriceDisplay
                         originalPrice={tier.originalPrice}
                         newPrice={tier.newPrice}
-                        label="Limited Time"
+                        label="Launch Pricing"
                         showBadge={true}
                         size="md"
                       />

@@ -48,10 +48,10 @@ const EnterpriseHeroSection = () => {
 
             <motion.h1
               variants={itemVariants}
-              className="mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-sans font-extrabold tracking-tight leading-[1.05] text-foreground"
+              className="mt-6 text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] font-display font-semibold tracking-tight leading-[1.02] text-foreground"
             >
               Transform Your{" "}
-              <span className="gradient-text">Digital Presence</span> Into
+              <span className="gradient-text italic">Digital Presence</span> Into
               Revenue
             </motion.h1>
 

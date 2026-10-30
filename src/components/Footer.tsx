@@ -21,6 +21,7 @@ const footerSections = [
       { label: "Design & Branding", to: "/services/design-branding" },
       { label: "24-Hour Web Dev", to: "/services/24-hour-web-dev" },
       { label: "AI Automation", to: "/services/automation" },
+      { label: "Business & Commerce", to: "/services/business-commerce" },
     ],
   },
   {
@@ -30,6 +31,7 @@ const footerSections = [
       { label: "Testimonials", to: "/testimonials" },
       { label: "Case Studies", to: "/work" },
       { label: "FAQ", to: "/faq" },
+      { label: "Brochures", to: "/services#brochures" },
     ],
   },
   {
@@ -65,7 +67,7 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 9557 630336",
+    value: "+91 95576 30336",
     href: "tel:+919557630336",
   },
   {

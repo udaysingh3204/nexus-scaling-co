@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trash2, Star } from "lucide-react";
-import { getReviews, deleteReview, Review } from "@/services/reviewService";
+import { getReviewsForAdmin, deleteReview, Review } from "@/services/reviewService";
 
 const ReviewsPage = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -16,7 +16,7 @@ const ReviewsPage = () => {
   const loadReviews = async () => {
     try {
       setLoading(true);
-      const data = await getReviews(100);
+      const data = await getReviewsForAdmin(100);
       setReviews(data);
     } catch (err) {
       setError("Failed to load reviews");

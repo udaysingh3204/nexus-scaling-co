@@ -7,7 +7,7 @@ interface SEOProps {
   image?: string;
 }
 
-const SITE_URL = "https://klentec.com";
+const SITE_URL = "https://www.klentec.com";
 const DEFAULT_IMAGE = `${SITE_URL}/social-preview.png`;
 
 export const SEO = ({ title, description, path, image = DEFAULT_IMAGE }: SEOProps) => {

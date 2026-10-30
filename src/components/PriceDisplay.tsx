@@ -11,7 +11,7 @@ interface PriceDisplayProps {
 export const PriceDisplay = ({
   originalPrice,
   newPrice,
-  label = "Limited Time Offer",
+  label = "Launch Pricing",
   showBadge = true,
   size = "md",
 }: PriceDisplayProps) => {

@@ -1,6 +1,6 @@
 # KLENTEC V2 - Digital Agency Website
 
-[![CI/CD Pipeline](https://github.com/udaysingh3204/KLENTEC-MAIN/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/udaysingh3204/KLENTEC-MAIN/actions/workflows/ci-cd.yml)
+[![CI/CD Pipeline](https://github.com/udaysingh3204/KLENTEC-MAIN/actions/workflows/ci.yml/badge.svg)](https://github.com/udaysingh3204/KLENTEC-MAIN/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js Version](https://img.shields.io/badge/Node.js-20.x-green.svg)](https://nodejs.org/)
 [![React Version](https://img.shields.io/badge/React-19.x-blue.svg)](https://react.dev/)
@@ -9,8 +9,8 @@
 
 ## 🚀 Live Production
 
-- **Production URL:** [https://klentec.com](https://klentec.com)
-- **Backup URL:** [https://cool-nasturtium-517a94.netlify.app](https://cool-nasturtium-517a94.netlify.app)
+- **Production URL:** [https://www.klentec.com](https://www.klentec.com) (klentec.com redirects here)
+- **Vercel project:** `klentec-main` — [klentec-main.vercel.app](https://klentec-main.vercel.app)
 - **Status:** ![Status](https://img.shields.io/badge/Status-LIVE-brightgreen)
 
 ## 📋 Features
@@ -31,8 +31,8 @@
 - Supabase for database & auth
 
 ✅ **Infrastructure**
-- Hosted on Netlify (auto-deploy from main branch)
-- Custom domain with Netlify DNS
+- Hosted on Vercel (auto-deploy from `main`)
+- Database migrations in `supabase/migrations/` applied by the Supabase GitHub integration on push to `main`
 - SSL/HTTPS enabled
 - Environment variables configured
 - SPA routing with proper redirects
@@ -54,7 +54,7 @@
 │   └── App.tsx          # Main app component
 ├── public/              # Static assets
 ├── dist/                # Build output
-├── netlify.toml         # Netlify configuration
+├── vercel.json          # Vercel SPA rewrites
 ├── vite.config.ts       # Vite build config
 ├── tailwind.config.ts   # Tailwind CSS config
 └── tsconfig.json        # TypeScript config
@@ -119,25 +119,24 @@ VITE_EMAILJS_TEMPLATE_ADMIN=your_template_id
 - **Trigger:** Push to `main` branch
 - **Build Command:** `npm run build`
 - **Publish Directory:** `dist/`
-- **Host:** Netlify
+- **Host:** Vercel (project `klentec-main`)
 - **Status:** Auto-deploys on every commit
 
 ### Manual Deployment
 ```bash
 git push origin main
-# Netlify will automatically build and deploy
+# Vercel builds and deploys automatically; feature branches get a preview URL
 ```
 
 ## 🧪 Quality Gates
 
 All code passing through CI/CD pipeline:
 
-- ✅ Dependency installation
-- ✅ Build compilation
-- ✅ Type checking
-- ✅ Code linting
-- ✅ Security scanning
-- ✅ Build artifact verification
+- ✅ Dependency installation (`npm ci`)
+- ✅ Code linting (`npm run lint`)
+- ✅ Type checking (`tsc`)
+- ✅ Tests (`npm test`)
+- ✅ Production build, including a check that the brochure PDFs ship
 
 ## 📊 Performance
 
@@ -154,7 +153,7 @@ All code passing through CI/CD pipeline:
 4. Create pull request
 5. CI/CD pipeline runs automatically
 6. Merge to `main` when all checks pass
-7. Netlify auto-deploys to production
+7. Vercel auto-deploys to production
 
 ## 🔒 Security
 
@@ -181,3 +180,7 @@ MIT License - see LICENSE file for details
 
 Last Updated: June 30, 2026
 Production Status: ✅ LIVE
+
+## 🗂️ Project history
+
+Old phase and deployment status reports are kept in [`docs/archive/`](docs/archive/).

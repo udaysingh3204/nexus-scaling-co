@@ -16,9 +16,13 @@ const ScrollToTop = () => {
         }
         return false;
       };
+      // Lazy-loaded pages can take a moment to mount, so retry for up to ~2s.
       if (!scrollToHash()) {
-        const timeout = setTimeout(scrollToHash, 100);
-        return () => clearTimeout(timeout);
+        let attempts = 0;
+        const interval = setInterval(() => {
+          if (scrollToHash() || ++attempts >= 20) clearInterval(interval);
+        }, 100);
+        return () => clearInterval(interval);
       }
       return;
     }

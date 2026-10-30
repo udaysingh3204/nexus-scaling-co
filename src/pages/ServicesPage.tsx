@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
+import BrochureSection from "@/components/BrochureSection";
 import {
   Palette,
   Megaphone,
@@ -517,7 +518,7 @@ const ServicesPage = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-600 p-12 md:p-16 border border-blue-400/30"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-600 px-6 py-10 sm:p-12 md:p-16 border border-blue-400/30"
         >
           <div className="absolute inset-0 opacity-10">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,blue/20_1px,transparent_1px)] bg-[length:20px_20px]" />
@@ -538,27 +539,49 @@ const ServicesPage = () => {
 
             <Link
               to="/services/24-hour-web-dev"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-blue-600 font-semibold hover:bg-slate-100 transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="inline-flex w-full sm:w-auto items-center justify-center whitespace-nowrap px-4 sm:px-8 py-4 rounded-2xl bg-white text-blue-600 text-sm sm:text-base font-semibold hover:bg-slate-100 transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               Explore Enterprise Speed
               <span className="ml-2">→</span>
             </Link>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 md:gap-8 text-white text-center text-sm">
+            <div className="mt-10 grid grid-cols-3 gap-2 sm:gap-4 md:gap-8 text-white text-center text-xs sm:text-sm">
               <div>
-                <p className="text-2xl font-bold">24 hrs</p>
+                <p className="text-xl sm:text-2xl font-bold whitespace-nowrap">24 hrs</p>
                 <p className="text-white/70">Turnaround</p>
               </div>
               <div>
-                <p className="text-2xl font-bold">₹7.8K+</p>
+                <p className="text-xl sm:text-2xl font-bold whitespace-nowrap">₹15K+</p>
                 <p className="text-white/70">Starting</p>
               </div>
               <div>
-                <p className="text-2xl font-bold">5 Pages</p>
+                <p className="text-xl sm:text-2xl font-bold whitespace-nowrap">5 Pages</p>
                 <p className="text-white/70">Included</p>
               </div>
             </div>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-6 card-dreamy p-6 sm:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
+        >
+          <div className="flex-1">
+            <span className="badge-dreamy mb-3 inline-block">New</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold">
+              From registration <span className="gradient-text italic">to revenue.</span>
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Company registration, GST, legal documents, e-commerce, dropshipping and website templates — and a
+              4-question guide that tells you exactly what your new business needs.
+            </p>
+          </div>
+          <Link to="/services/business-commerce" className="btn-dreamy inline-flex w-full md:w-auto items-center justify-center text-sm sm:text-base md:whitespace-nowrap">
+            Explore now →
+          </Link>
         </motion.div>
       </div>
     </section>
@@ -586,7 +609,7 @@ const ServicesPage = () => {
                   {String(idx + 1).padStart(2, "0")} — Category
                 </span>
                 <h2 className="text-2xl md:text-4xl font-display font-bold tracking-tight">
-                  {cat.emoji} {cat.title}
+                  {cat.title}
                 </h2>
               </div>
             </div>
@@ -630,6 +653,8 @@ const ServicesPage = () => {
         ))}
       </div>
     </section>
+
+    <BrochureSection />
 
     {/* CTA */}
     <section className="section-padding gradient-bg-soft">
